@@ -1,6 +1,7 @@
 package io.donghun.quizy.quiz.domain;
 
 import io.donghun.quizy.common.BaseEntity;
+import io.donghun.quizy.quiz.constants.Difficulty;
 import io.donghun.quizy.user.constants.Major;
 import io.donghun.quizy.user.domain.User;
 import jakarta.persistence.*;
@@ -22,17 +23,21 @@ public class QuizLog extends BaseEntity {
     private User user;
 
     @Column(name = "class_name", nullable = false)
-    private String className;
-
-    @Column(nullable = false)
     @Enumerated(EnumType.STRING)
-    private Major major;
+    private Major className;
 
     @Column(nullable = false)
     private String topic;
 
     @Column(nullable = false)
-    private String difficulty;
+    @Enumerated(EnumType.STRING)
+    private Difficulty difficulty;
+
+    @Column(name = "npc_name", nullable = false)
+    private String npcName;
+
+    @Column(name = "npc_dialogue", nullable = false, columnDefinition = "TEXT")
+    private String npcDialogue;
 
     @Column(name = "question_text", nullable = false, columnDefinition = "TEXT")
     private String questionText;
@@ -59,14 +64,15 @@ public class QuizLog extends BaseEntity {
     private Integer score;
 
     @Builder
-    public QuizLog(User user, String className, Major major, String topic, String difficulty,
+    public QuizLog(User user, Major className, String topic, Difficulty difficulty, String npcName, String npcDialogue,
                    String questionText, String option1, String option2, String option3, String option4,
                    Integer correctAnswer, String solution) {
         this.user = user;
         this.className = className;
-        this.major = major;
         this.topic = topic;
         this.difficulty = difficulty;
+        this.npcName = npcName;
+        this.npcDialogue = npcDialogue;
         this.questionText = questionText;
         this.option1 = option1;
         this.option2 = option2;
