@@ -1,0 +1,75 @@
+-- -- ==========================================
+-- -- 1. NPC (출제 강사님) 데이터 삽입
+-- -- ==========================================
+-- INSERT INTO npc (name, major) VALUES ('오정호', 'BACK_END');
+-- INSERT INTO npc (name, major) VALUES ('최용훈', 'TA');
+-- INSERT INTO npc (name, major) VALUES ('이철우', 'UNREAL');
+-- INSERT INTO npc (name, major) VALUES ('오민석', 'UNITY');
+-- INSERT INTO npc (name, major) VALUES ('권구영', 'AI');
+--
+--
+-- -- ==========================================
+-- -- 2. TOPIC (퀴즈 주제) 데이터 삽입
+-- -- ==========================================
+--
+-- -- 🧠 AI 반 (권구영 강사님) 토픽 세트
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'LLM');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), '토큰');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), '텍스트 분류');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), '임베딩');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'RNN');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Attention');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'QKV');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Q/K/V');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Softmax');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Transformer');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Self-Attention');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Multi-Head');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Positional Encoding');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'GPT');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'BERT');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Pretrain');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Fine-tune');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Instruct');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'LangChain');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Chain');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'RAG');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'LangGraph');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'Agent');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '권구영'), 'ReAct');
+--
+-- -- 🎮 UNITY 반 (오민석 강사님) 토픽 세트
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오민석'), '에셋');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오민석'), '프리팹');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오민석'), '씬');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오민석'), '컴포넌트');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오민석'), '스프링');
+--
+-- -- ☕ BACK_END 반 (오정호 강사님) 토픽 세트
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), '데이터베이스');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'DBMS');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'SQL');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), '트랜잭션');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'JOIN');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'VIEW');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'INDEX');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'ERD');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'Gradle');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '오정호'), 'JDBC');
+--
+-- -- 🎨 TA 반 (최용훈 강사님) 토픽 세트
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), '그래픽 디자인');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), '색채 이론');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), '디자인 원리');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), '타이포그래피');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), '이미지와 해상도');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), 'UI/UX');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), '레이아웃');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '최용훈'), '디지털 콘텐츠');
+--
+-- -- ⚔️ UNREAL 반 (이철우 강사님) 토픽 세트
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '이철우'), '블루프린트');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '이철우'), '액터');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '이철우'), '컴포넌트');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '이철우'), '레벨');
+-- INSERT INTO topic (npc_id, name) VALUES ((SELECT id FROM npc WHERE name = '이철우'), '머티리얼');
