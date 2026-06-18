@@ -10,6 +10,7 @@ import io.donghun.quizy.quiz.repository.NpcRepository;
 import io.donghun.quizy.quiz.repository.QuizLogRepository;
 import io.donghun.quizy.quiz.repository.TopicRepository;
 import io.donghun.quizy.user.domain.User;
+import io.donghun.quizy.user.dto.WrongAnswerResponse;
 import io.donghun.quizy.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
@@ -120,7 +121,8 @@ public class QuizService {
                     aiQ.option1(),
                     aiQ.option2(),
                     aiQ.option3(),
-                    aiQ.option4()
+                    aiQ.option4(),
+                    aiQ.answerIndex()
             );
         }).toList();
 
@@ -165,5 +167,27 @@ public class QuizService {
                 earnedScore,
                 quizLog.getSolution()
         );
+    }
+
+    @Transactional(readOnly = true)
+    public List<WrongAnswerResponse> getUserWrongAnswers(Long userId) {
+        List<QuizLog> wrongLogs = quizLogRepository.findWrongAnswersByUserId(userId);
+
+        return wrongLogs.stream()
+                .map(log -> new WrongAnswerResponse(
+                        log.getId(),
+                        log.getClassName(),
+                        log.getDifficulty(),
+                        log.getTopic(),
+                        log.getQuestionText(),
+                        log.getOption1(),
+                        log.getOption2(),
+                        log.getOption3(),
+                        log.getOption4(),
+                        log.getCorrectAnswer(),
+                        log.getChoose(),
+                        log.getSolution()
+                ))
+                .toList();
     }
 }
