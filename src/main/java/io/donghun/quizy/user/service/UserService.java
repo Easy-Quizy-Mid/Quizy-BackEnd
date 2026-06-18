@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -89,6 +90,20 @@ public class UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
         return UserResponse.from(user);
+    }
+
+    @Transactional(readOnly = true)
+    public List<RankingResponse> getRealTimeRankings() {
+        List<User> sortedUsers = userRepository.findAllByOrderByTotalScoreDesc();
+
+        return java.util.stream.IntStream.range(0, sortedUsers.size())
+                .mapToObj(i -> new RankingResponse(
+                        i + 1,
+                        sortedUsers.get(i).getName(),
+                        sortedUsers.get(i).getMajor(),
+                        sortedUsers.get(i).getTotalScore()
+                ))
+                .toList();
     }
 
 }

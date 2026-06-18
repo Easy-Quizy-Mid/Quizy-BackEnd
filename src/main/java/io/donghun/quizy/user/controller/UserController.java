@@ -6,9 +6,11 @@ import io.donghun.quizy.user.dto.*;
 import io.donghun.quizy.user.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @RestController
 @RequestMapping
 @RequiredArgsConstructor
@@ -35,6 +37,7 @@ public class UserController {
     public ApiResponse<UserResponse> getMyInfo(
             @AuthenticationPrincipal AccessTokenBody loginUser
     ) {
+        log.info("기능");
         UserResponse response = userService.getMyInfo(loginUser.id());
         return ApiResponse.ok(response, SuccessCode.USER_READ.getSuccessMessage());
     }
