@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: security
+  config:
+    import: optional:file:.env.development[.properties]
+  datasource:
+    url: ${dbUrl}
+    username: ${dbUserName}
+    password: ${dbPassWord}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+custom:
+  baseUrl: ${baseUrl}
+  jwt:
+    payload:
+      issuer: nodh020403n@naver.com
+      subjectAccessToken: access-token
+      subjectRefreshToken: refresh-token
+    secrets:
+      appkey: ${base64UuidKey}
+      vanillakey: ${vanillaKey}
+    validations:
+      access: ${accessTokenTime}
+      refresh: ${refreshTokenTime}
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v1/api-docs
+  swagger-ui:
+    enabled: true
+    operations-sorter: alpha
+    display-request-duration: true
+    doc-expansion: none
+    persist-authorization: true
