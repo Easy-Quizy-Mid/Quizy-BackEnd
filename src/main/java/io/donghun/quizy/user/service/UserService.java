@@ -106,4 +106,52 @@ public class UserService {
                 .toList();
     }
 
+    @Transactional
+    public LoginResponse refresh(TokenRefreshRequest request) {
+        String reqRefreshToken = request.refreshToken();
+
+        try {
+            jwtProvider.parseRefreshToken(reqRefreshToken);
+        } catch (Exception e) {
+            throw new BusinessException(ErrorCode.UNAUTHORIZED, "유효하지 않은 Refresh Token입니다.");
+        }
+
+        RefreshToken oldTokenEntity = refreshTokenRepository.findByRefreshTokenAndDeletedAtIsNull(reqRefreshToken)
+                .orElseThrow(() -> new BusinessException(ErrorCode.UNAUTHORIZED, "유효하지 않은 Refresh Token입니다."));
+
+        oldTokenEntity.logout();
+
+        User user = oldTokenEntity.getUser();
+        AccessTokenBody accessTokenBody = new AccessTokenBody(
+                user.getId(),
+                user.getEmail(),
+                user.getRole(),
+                user.getMajor()
+        );
+
+        KeyPair newKeyPair = jwtProvider.createTokenPair(accessTokenBody);
+        LocalDateTime expiredAt = LocalDateTime.now().plusNanos(jwtProvider.getRefreshExpiresInMillis() * 1_000_000);
+
+        RefreshToken newTokenEntity = RefreshToken.builder()
+                .refreshToken(newKeyPair.refreshToken())
+                .expiredAt(expiredAt)
+                .user(user)
+                .build();
+        refreshTokenRepository.save(newTokenEntity);
+
+        return new LoginResponse(
+                newKeyPair.accessToken(),
+                newKeyPair.refreshToken(),
+                jwtProvider.getAccessExpiresInMillis() / 1000
+        );
+    }
+
+
+    @Transactional
+    public void logout(Long userId) {
+        List<RefreshToken> activeTokens = refreshTokenRepository.findAllByUserIdAndDeletedAtIsNull(userId);
+
+        activeTokens.forEach(RefreshToken::logout);
+    }
+
 }

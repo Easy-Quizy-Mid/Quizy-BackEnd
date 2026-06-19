@@ -41,4 +41,20 @@ public class UserController {
         UserResponse response = userService.getMyInfo(loginUser.id());
         return ApiResponse.ok(response, SuccessCode.USER_READ.getSuccessMessage());
     }
+
+    @PostMapping("/api/v1/auth/refresh")
+    public ApiResponse<LoginResponse> refresh(
+            @Valid @RequestBody TokenRefreshRequest request
+    ) {
+        LoginResponse response = userService.refresh(request);
+        return ApiResponse.ok(response, "토큰이 성공적으로 갱신되었습니다.");
+    }
+
+    @PostMapping("/api/v1/auth/logout")
+    public ApiResponse<Void> logout(
+            @AuthenticationPrincipal AccessTokenBody loginUser
+    ) {
+        userService.logout(loginUser.id());
+        return ApiResponse.ok(null, "로그아웃되었습니다.");
+    }
 }
